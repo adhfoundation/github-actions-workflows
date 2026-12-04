@@ -135,7 +135,10 @@ jobs:
             --grpc-web \
             --revision ${{ inputs.revision }} \
             --values values-${{ inputs.environment }}.yaml \
-            --helm-set image.tag=${{ inputs.image-tag }}"
+            --helm-set image.tag=${{ inputs.image-tag }} \
+            --helm-set 'podLabels.afya\.com\.br/repo-owner'=${{ github.repository_owner }} \
+            --helm-set 'podLabels.afya\.com\.br/repo'=${{ github.event.repository.name }} \
+            --helm-set 'podLabels.afya\.com\.br/revision'=${{ github.sha }}"
 
           if [ "${{ inputs.auto-create-namespace }}" == "true" ]; then
             command+=" --sync-option CreateNamespace=true"
